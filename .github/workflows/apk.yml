@@ -1,0 +1,43 @@
+name: APK React Native
+
+on:
+  push:
+    branches: [react-native]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Dependências
+        run: npm ci
+
+      - name: Checagem
+        run: npm run check
+
+      - name: Gerar projeto Android
+        run: npx expo prebuild -p android --no-install
+
+      - name: Gerar APK
+        working-directory: android
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Copiar APK
+        run: cp android/app/build/outputs/apk/release/app-release.apk dev-routine-rn.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev-routine-rn
+          path: dev-routine-rn.apk

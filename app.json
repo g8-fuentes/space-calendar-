@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "Dev Routine",
+    "slug": "dev-routine",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon-dev.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#1B1D2B",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.gfuentes.devroutine"
+    },
+    "android": {
+      "package": "com.gfuentes.devroutine",
+      "adaptiveIcon": {
+        "backgroundColor": "#050805",
+        "foregroundImage": "./assets/icon-dev.png"
+      },
+      "permissions": ["android.permission.POST_NOTIFICATIONS"],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/icon-dev.png"
+    },
+    "plugins": [
+      "expo-audio",
+      "expo-font",
+      ["expo-notifications", { "color": "#82AAFF" }]
+    ]
+  }
+}
