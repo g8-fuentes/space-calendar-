@@ -65,3 +65,8 @@ destinos, níveis, salvar e ler os dados, gerar os sons).
 - `src/art/` e `src/components/`: pixel art (Skia) e componentes visuais.
 - `src/core/`: sons e músicas gerados no próprio app, lembretes, clima e datas.
 - `assets/fonts/`: fonte JetBrains Mono (licença OFL).
+
+## Baixar o APK pronto
+
+Cada mudança no branch `react-native` gera um APK novo, com link direto:
+https://github.com/g8-fuentes/space-calendar-/releases/download/dev-routine-rn/dev-routine-rn.apk

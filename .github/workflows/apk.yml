@@ -5,6 +5,9 @@ on:
     branches: [react-native]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -41,3 +44,13 @@ jobs:
         with:
           name: dev-routine-rn
           path: dev-routine-rn.apk
+
+      - name: Publicar APK (link direto)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete dev-routine-rn --cleanup-tag -y || true
+          gh release create dev-routine-rn dev-routine-rn.apk \
+            --target "$GITHUB_SHA" \
+            --title "Dev Routine (React Native)" \
+            --notes "APK do Dev Routine em React Native. Os dados ficam só no celular. Baixe o dev-routine-rn.apk abaixo e instale."
